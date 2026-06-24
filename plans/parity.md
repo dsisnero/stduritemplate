@@ -20,6 +20,6 @@ Pinned: `0276db7`
   `addMapValue`, `convertNativeMap`, sorted-key iteration, composite/non-composite
   map separators. Passing: Level 4 map test cases.
 
-- [ ] **Full conformance**
+- [x] **Full conformance**
   Extended tests (spec-examples-by-section.json, extended-tests.json) and
   negative tests (negative-tests.json).

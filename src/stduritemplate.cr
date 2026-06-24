@@ -1,4 +1,5 @@
 require "uri"
+require "json"
 
 module Stduritemplate
   VERSION = "0.1.0"
@@ -247,14 +248,8 @@ module Stduritemplate
         reserved_buffer << to_append
 
         if reserved_buffer.size == 3
-          encoded = true
           reserved = reserved_buffer.to_s
-          begin
-            unescaped = URI.decode(reserved)
-            encoded = (reserved == unescaped)
-          rescue
-            # encoded stays true if decoding fails
-          end
+          encoded = URI.decode(reserved) != reserved
 
           if encoded
             result << reserved
@@ -307,13 +302,14 @@ module Stduritemplate
     when SUBST_TYPE_STRING
       value.nil?
     when SUBST_TYPE_LIST, SUBST_TYPE_MAP
-      value.size == 0
+      value.responds_to?(:size) && value.size == 0
     else
       true
     end
   end
 
   private def self.convert_native_types(value) : String
+    value = value.raw if value.is_a?(JSON::Any)
     if value.is_a?(String)
       value
     elsif value.is_a?(Number) || value.is_a?(Bool)
@@ -345,6 +341,8 @@ module Stduritemplate
 
     value = substitutions[token]?
     return false unless value
+
+    value = value.raw if value.is_a?(JSON::Any)
 
     subst_type = get_substitution_type(value, col)
     return false if subst_type == SUBST_TYPE_EMPTY || empty?(subst_type, value)
