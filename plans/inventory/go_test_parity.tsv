@@ -1,0 +1,3 @@
+# source_test_id	status	crystal_refs	notes
+stduritemplate_test.go::test::TestExpandStringArray	missing	-	baseline
+v2/stduritemplate_test.go::test::TestExpandStringArray	missing	-	baseline

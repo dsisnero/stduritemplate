@@ -1,0 +1,16 @@
+# rumdl configuration file
+
+[global]
+# List of file/directory patterns to exclude from linting
+exclude = [
+    ".git",
+    ".github",
+    "lib",
+    "temp",
+    "vendor",
+    "spec",
+    "CHANGELOG.md",
+    "LICENSE.md",
+]
+
+respect-gitignore = true

@@ -1,0 +1,4 @@
+[submodule "vendor/stduritemplate"]
+	path = vendor/stduritemplate
+	url = https://github.com/std-uritemplate/std-uritemplate.git
+	branch = main

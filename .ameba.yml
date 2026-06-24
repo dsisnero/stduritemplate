@@ -1,0 +1,6 @@
+# Ameba configuration for stduritemplate
+Version: "1.7.0-dev"
+
+Excluded:
+  - temp/**/*
+  - vendor/**/*
