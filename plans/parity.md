@@ -5,7 +5,7 @@ Pinned: `0276db7`
 
 ## Features
 
-- [ ] **Core types, parser, and string expansion (Level 1–3)**
+- [x] **Core types, parser, and string expansion (Level 1–3)**
   Op enum, substitution type constants, `Expand` public API, `expandImpl` main loop,
   `expandToken` string branch, `addExpandedValue` encoding engine, `validateLiteral`,
   `getOperator`, `getMaxChar`, `expandToken`, `addValue`/`addStringValue`,

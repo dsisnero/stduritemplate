@@ -1,9 +1,85 @@
 require "./spec_helper"
+require "json"
 
 describe Stduritemplate do
-  # TODO: Write tests
+  describe ".expand" do
+    it "expands a simple variable" do
+      result = Stduritemplate.expand("{var}", {"var" => "value"})
+      result.should eq("value")
+    end
 
-  it "works" do
-    false.should eq(true)
+    it "expands a variable with percent-encoding for space and punctuation" do
+      result = Stduritemplate.expand("{hello}", {"hello" => "Hello World!"})
+      result.should eq("Hello%20World%21")
+    end
+
+    it "expands multiple variables" do
+      result = Stduritemplate.expand("{x,hello,y}", {
+        "x"     => "1024",
+        "hello" => "Hello World!",
+        "y"     => "768",
+      })
+      result.should eq("1024,Hello%20World%21,768")
+    end
+
+    it "expands with + operator" do
+      result = Stduritemplate.expand("{+var}", {"var" => "value"})
+      result.should eq("value")
+    end
+
+    it "expands with # operator" do
+      result = Stduritemplate.expand("{#var}", {"var" => "value"})
+      result.should eq("#value")
+    end
+
+    it "expands with . operator" do
+      result = Stduritemplate.expand("X{.var}", {"var" => "value"})
+      result.should eq("X.value")
+    end
+
+    it "expands with / operator" do
+      result = Stduritemplate.expand("{/var}", {"var" => "value"})
+      result.should eq("/value")
+    end
+
+    it "expands with ; operator" do
+      result = Stduritemplate.expand("{;x,y}", {"x" => "1024", "y" => "768"})
+      result.should eq(";x=1024;y=768")
+    end
+
+    it "expands with ? operator" do
+      result = Stduritemplate.expand("{?x,y}", {"x" => "1024", "y" => "768"})
+      result.should eq("?x=1024&y=768")
+    end
+
+    it "expands with & operator" do
+      result = Stduritemplate.expand("{&x,y}", {"x" => "1024", "y" => "768"})
+      result.should eq("&x=1024&y=768")
+    end
+
+    it "omits undefined variables" do
+      result = Stduritemplate.expand("{x,missing,y}", {"x" => "1024", "y" => "768"})
+      result.should eq("1024,768")
+    end
+
+    it "skips empty string values when separator depends on value" do
+      result = Stduritemplate.expand("{;x,y,empty}", {"x" => "1024", "y" => "768", "empty" => ""})
+      result.should eq(";x=1024;y=768;empty")
+    end
+
+    it "handles empty values with ? operator" do
+      result = Stduritemplate.expand("{?x,y,empty}", {"x" => "1024", "y" => "768", "empty" => ""})
+      result.should eq("?x=1024&y=768&empty=")
+    end
+
+    it "supports prefix truncation" do
+      result = Stduritemplate.expand("{var:3}", {"var" => "value"})
+      result.should eq("val")
+    end
+
+    it "supports prefix with max exceeding length" do
+      result = Stduritemplate.expand("{var:30}", {"var" => "value"})
+      result.should eq("value")
+    end
   end
 end
