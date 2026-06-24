@@ -52,7 +52,7 @@ module Stduritemplate
     end
   end
 
-  def self.expand(template : String, substitutions : Hash(String, String)) : String
+  def self.expand(template : String, substitutions : Hash) : String
     expand_impl(template, substitutions)
   end
 
@@ -190,6 +190,21 @@ module Stduritemplate
     false
   end
 
+  private def self.percent_encode(str : String) : String
+    result = IO::Memory.new
+    str.each_char do |codepoint|
+      case codepoint
+      when 'A'..'Z', 'a'..'z', '0'..'9', '-', '_', '.', '~'
+        result << codepoint
+      else
+        codepoint.to_s.each_byte do |byte|
+          result << '%' << byte.to_s(16, upcase: true).rjust(2, '0')
+        end
+      end
+    end
+    result.to_s
+  end
+
   private def self.iprivate?(cp : Char) : Bool
     0xE000 <= cp.ord && cp.ord <= 0xF8FF
   end
@@ -225,7 +240,7 @@ module Stduritemplate
       to_append = character.to_s
 
       if surrogate?(to_append) || replace_reserved || ucschar?(character) || iprivate?(character)
-        to_append = URI.encode_path(to_append)
+        to_append = percent_encode(to_append)
       end
 
       if to_reserved

@@ -81,5 +81,178 @@ describe Stduritemplate do
       result = Stduritemplate.expand("{var:30}", {"var" => "value"})
       result.should eq("value")
     end
+
+    # Level 4: List expansion
+    it "expands a list variable" do
+      result = Stduritemplate.expand("{list}", {"list" => ["red", "green", "blue"]})
+      result.should eq("red,green,blue")
+    end
+
+    it "expands a list with * composite" do
+      result = Stduritemplate.expand("{list*}", {"list" => ["red", "green", "blue"]})
+      result.should eq("red,green,blue")
+    end
+
+    it "expands + operator with list" do
+      result = Stduritemplate.expand("{+list}", {"list" => ["red", "green", "blue"]})
+      result.should eq("red,green,blue")
+    end
+
+    it "expands + operator with list composite" do
+      result = Stduritemplate.expand("{+list*}", {"list" => ["red", "green", "blue"]})
+      result.should eq("red,green,blue")
+    end
+
+    it "expands # operator with list" do
+      result = Stduritemplate.expand("{#list}", {"list" => ["red", "green", "blue"]})
+      result.should eq("#red,green,blue")
+    end
+
+    it "expands . operator with list" do
+      result = Stduritemplate.expand("X{.list}", {"list" => ["red", "green", "blue"]})
+      result.should eq("X.red,green,blue")
+    end
+
+    it "expands . operator with list composite" do
+      result = Stduritemplate.expand("X{.list*}", {"list" => ["red", "green", "blue"]})
+      result.should eq("X.red.green.blue")
+    end
+
+    it "expands / operator with list" do
+      result = Stduritemplate.expand("{/list}", {"list" => ["red", "green", "blue"]})
+      result.should eq("/red,green,blue")
+    end
+
+    it "expands / operator with list composite" do
+      result = Stduritemplate.expand("{/list*}", {"list" => ["red", "green", "blue"]})
+      result.should eq("/red/green/blue")
+    end
+
+    it "expands ; operator with list" do
+      result = Stduritemplate.expand("{;list}", {"list" => ["red", "green", "blue"]})
+      result.should eq(";list=red,green,blue")
+    end
+
+    it "expands ; operator with list composite" do
+      result = Stduritemplate.expand("{;list*}", {"list" => ["red", "green", "blue"]})
+      result.should eq(";list=red;list=green;list=blue")
+    end
+
+    it "expands ? operator with list" do
+      result = Stduritemplate.expand("{?list}", {"list" => ["red", "green", "blue"]})
+      result.should eq("?list=red,green,blue")
+    end
+
+    it "expands ? operator with list composite" do
+      result = Stduritemplate.expand("{?list*}", {"list" => ["red", "green", "blue"]})
+      result.should eq("?list=red&list=green&list=blue")
+    end
+
+    it "expands & operator with list" do
+      result = Stduritemplate.expand("{&list}", {"list" => ["red", "green", "blue"]})
+      result.should eq("&list=red,green,blue")
+    end
+
+    it "expands & operator with list composite" do
+      result = Stduritemplate.expand("{&list*}", {"list" => ["red", "green", "blue"]})
+      result.should eq("&list=red&list=green&list=blue")
+    end
+
+    it "supports prefix on path with list composite" do
+      result = Stduritemplate.expand("{/list*,path:4}", {"list" => ["red", "green", "blue"], "path" => "/foo"})
+      result.should eq("/red/green/blue/%2Ffoo")
+    end
+
+    # Level 4: Map expansion
+    it "expands a map variable" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{keys}", {"keys" => keys})
+      result.should eq("comma,%2C,dot,.,semi,%3B")
+    end
+
+    it "expands a map variable with * composite" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{keys*}", {"keys" => keys})
+      result.should eq("comma=%2C,dot=.,semi=%3B")
+    end
+
+    it "expands + operator with map" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{+keys}", {"keys" => keys})
+      result.should eq("comma,,,dot,.,semi,;")
+    end
+
+    it "expands + operator with map composite" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{+keys*}", {"keys" => keys})
+      result.should eq("comma=,,dot=.,semi=;")
+    end
+
+    it "expands # operator with map" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{#keys}", {"keys" => keys})
+      result.should eq("#comma,,,dot,.,semi,;")
+    end
+
+    it "expands . operator with map" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("X{.keys}", {"keys" => keys})
+      result.should eq("X.comma,%2C,dot,.,semi,%3B")
+    end
+
+    it "expands / operator with map" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{/keys}", {"keys" => keys})
+      result.should eq("/comma,%2C,dot,.,semi,%3B")
+    end
+
+    it "expands / operator with map composite" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{/keys*}", {"keys" => keys})
+      result.should eq("/comma=%2C/dot=./semi=%3B")
+    end
+
+    it "expands ; operator with map" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{;keys}", {"keys" => keys})
+      result.should eq(";keys=comma,%2C,dot,.,semi,%3B")
+    end
+
+    it "expands ; operator with map composite" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{;keys*}", {"keys" => keys})
+      result.should eq(";comma=%2C;dot=.;semi=%3B")
+    end
+
+    it "expands ? operator with map" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{?keys}", {"keys" => keys})
+      result.should eq("?keys=comma,%2C,dot,.,semi,%3B")
+    end
+
+    it "expands ? operator with map composite" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{?keys*}", {"keys" => keys})
+      result.should eq("?comma=%2C&dot=.&semi=%3B")
+    end
+
+    it "expands & operator with map" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{&keys}", {"keys" => keys})
+      result.should eq("&keys=comma,%2C,dot,.,semi,%3B")
+    end
+
+    it "expands & operator with map composite" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      result = Stduritemplate.expand("{&keys*}", {"keys" => keys})
+      result.should eq("&comma=%2C&dot=.&semi=%3B")
+    end
+
+    it "rejects value trimming on maps" do
+      keys = {"semi" => ";", "dot" => ".", "comma" => ","}
+      expect_raises(ArgumentError, "value trimming is not allowed on Maps") do
+        Stduritemplate.expand("{keys:1}", {"keys" => keys})
+      end
+    end
   end
 end

@@ -12,11 +12,11 @@ Pinned: `0276db7`
   `getSubstitutionType`, `isEmpty`, `convertNativeTypes`, `isSurrogate`/`isUcschar`/`isIprivate`.
   Passing: spec-examples.json Level 1–3.
 
-- [ ] **List expansion (Level 4)**
+- [x] **List expansion (Level 4)**
   `addListValue`, `addValueElement`, `convertNativeList`, composite/non-composite list
   separators. Passing: Level 4 list test cases.
 
-- [ ] **Map expansion (Level 4)**
+- [x] **Map expansion (Level 4)**
   `addMapValue`, `convertNativeMap`, sorted-key iteration, composite/non-composite
   map separators. Passing: Level 4 map test cases.
 
