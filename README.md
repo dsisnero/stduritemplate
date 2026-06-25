@@ -4,26 +4,55 @@ Crystal port of [std-uritemplate](https://github.com/std-uritemplate/std-uritemp
 a complete, single-file implementation of URI Template expansion
 (RFC 6570, Level 4), originally maintained by the [Kiota](https://github.com/microsoft/kiota) project.
 
-Pinned upstream revision: `0276db7` (2026-06-24)
+Pinned upstream revision: `0276db7`
 
-## Upstream README Highlights
+## Status
 
-std-uritemplate provides a cross-language URI Template expander with a minimal
-API surface and zero external dependencies. Each language implementation
-exposes a single `expand` function that accepts a template string and a map of
-substitution values and returns the expanded URI.
+298 specs passing — full conformance against all upstream test fixtures
+(spec-examples.json, spec-examples-by-section.json, extended-tests.json,
+negative-tests.json).
 
-### Supported languages (upstream)
-
-Java, Python, TypeScript, Go, C#, Ruby, PHP, Swift, Dart, Rust.
-
-### API
+## API
 
 ```crystal
-Stduritemplate.expand(template, substitutions)
+Stduritemplate.expand(template : String, substitutions : Hash) : String
 ```
 
-See the [upstream README](https://github.com/std-uritemplate/std-uritemplate) for full details.
+A single public method. No configuration, no options, no regex. Raises
+`ArgumentError` on malformed templates.
+
+Substitution values may be `String`, `Number` (Int, Float), `Bool`, `Array`, or
+`Hash`. Map keys are sorted alphabetically for deterministic output (matching
+the Go reference implementation). `Hash(String, JSON::Any)` from `JSON.parse`
+is accepted directly.
+
+```crystal
+require "stduritemplate"
+
+# Simple string expansion
+Stduritemplate.expand("{var}", {"var" => "value"})
+# => "value"
+
+# With percent-encoding
+Stduritemplate.expand("{hello}", {"hello" => "Hello World!"})
+# => "Hello%20World%21"
+
+# List expansion (Level 4)
+Stduritemplate.expand("{list}", {"list" => ["red", "green", "blue"]})
+# => "red,green,blue"
+
+# Map expansion with sorted keys (Level 4)
+Stduritemplate.expand("{keys}", {"keys" => {"semi" => ";", "dot" => "."}})
+# => "dot,.,semi,%3B"
+
+# Reserved expansion with +
+Stduritemplate.expand("{+var}", {"var" => "value"})
+# => "value"
+
+# Query string with ?
+Stduritemplate.expand("{?x,y}", {"x" => "1024", "y" => "768"})
+# => "?x=1024&y=768"
+```
 
 ## Installation
 
@@ -37,11 +66,28 @@ See the [upstream README](https://github.com/std-uritemplate/std-uritemplate) fo
 
 2. Run `shards install`
 
-## Usage
+## Documentation
 
-```crystal
-require "stduritemplate"
-```
+- [Architecture](docs/architecture.md) — design, source layout, internal components
+- [Development](docs/development.md) — prerequisites, setup, quality gates
+- [Coding Guidelines](docs/coding-guidelines.md) — source of truth, naming, style
+- [Testing](docs/testing.md) — conformance fixtures, test structure
+- [PR Workflow](docs/pr-workflow.md) — feature development, commit format, parity tracking
+- [Changelog](CHANGELOG.md)
+
+## Operators (RFC 6570 Level 4)
+
+| Op | Template | Result |
+|----|----------|--------|
+| `+` | `{+var}` | `value` (reserved) |
+| `#` | `{#var}` | `#value` (fragment) |
+| `.` | `X{.var}` | `X.value` (label) |
+| `/` | `{/var}` | `/value` (path) |
+| `;` | `{;x,y}` | `;x=1024;y=768` (matrix) |
+| `?` | `{?x,y}` | `?x=1024&y=768` (query) |
+| `&` | `{&x,y}` | `&x=1024&y=768` (continuation) |
+| none | `{var}` | `value` (simple) |
+| `*`  | `{list*}` | composite explode |
 
 ## Development
 
