@@ -8,9 +8,9 @@ Pinned upstream revision: `0276db7`
 
 ## Status
 
-298 specs passing — full conformance against all upstream test fixtures
+309 specs passing — full conformance against all upstream test fixtures
 (spec-examples.json, spec-examples-by-section.json, extended-tests.json,
-negative-tests.json).
+edge-cases.json, negative-tests.json).
 
 ## API
 
