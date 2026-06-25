@@ -1,7 +1,7 @@
 require "./spec_helper"
 require "json"
 
-describe Stduritemplate do
+describe StdUriTemplate do
   describe "conformance tests" do
     base = File.expand_path("../vendor/stduritemplate/uritemplate-test", __DIR__)
 
@@ -14,7 +14,7 @@ describe Stduritemplate do
             template = test_case[0].as_s
             expected = test_case[1]
             it "expand #{template.inspect}" do
-              result = Stduritemplate.expand(template, vars)
+              result = StdUriTemplate.expand(template, vars)
               if expected.raw.is_a?(Array)
                 valid = expected.as_a.map(&.as_s)
                 valid.should contain(result)
@@ -36,7 +36,7 @@ describe Stduritemplate do
             template = test_case[0].as_s
             expected = test_case[1]
             it "expand #{template.inspect}" do
-              result = Stduritemplate.expand(template, vars)
+              result = StdUriTemplate.expand(template, vars)
               if expected.raw.is_a?(Array)
                 valid = expected.as_a.map(&.as_s)
                 valid.should contain(result)
@@ -58,7 +58,7 @@ describe Stduritemplate do
             template = test_case[0].as_s
             expected = test_case[1]
             it "expand #{template.inspect}" do
-              result = Stduritemplate.expand(template, vars)
+              result = StdUriTemplate.expand(template, vars)
               if expected.raw.is_a?(Array)
                 valid = expected.as_a.map(&.as_s)
                 valid.should contain(result)
@@ -80,7 +80,7 @@ describe Stduritemplate do
             template = test_case[0].as_s
             it "rejects #{template.inspect}" do
               expect_raises(ArgumentError) do
-                Stduritemplate.expand(template, vars)
+                StdUriTemplate.expand(template, vars)
               end
             end
           end

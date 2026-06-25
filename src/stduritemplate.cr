@@ -1,8 +1,8 @@
 require "uri"
 require "json"
 
-module Stduritemplate
-  VERSION = "0.1.0"
+module StdUriTemplate
+  VERSION = {{ `shards version`.chomp.stringify }}
 
   private enum Op
     Undefined

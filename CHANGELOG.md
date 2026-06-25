@@ -4,7 +4,7 @@
 
 ### Added
 
-- `Stduritemplate.expand(template, substitutions)` — single public API accepting
+- `StdUriTemplate.expand(template, substitutions)` — single public API accepting
   any `Hash` (including `Hash(String, JSON::Any)`)
 - Full RFC 6570 Level 4 operator support: `+` `#` `.` `/` `;` `?` `&`
 - Composite explode modifier (`*`)

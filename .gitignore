@@ -3,6 +3,7 @@
 
 # Local Crystal cache
 .crystal-cache/
+.lattice-cache/
 
 # Temporary working artifacts
 temp/

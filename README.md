@@ -15,7 +15,7 @@ negative-tests.json).
 ## API
 
 ```crystal
-Stduritemplate.expand(template : String, substitutions : Hash) : String
+StdUriTemplate.expand(template : String, substitutions : Hash) : String
 ```
 
 A single public method. No configuration, no options, no regex. Raises
@@ -30,27 +30,27 @@ is accepted directly.
 require "stduritemplate"
 
 # Simple string expansion
-Stduritemplate.expand("{var}", {"var" => "value"})
+StdUriTemplate.expand("{var}", {"var" => "value"})
 # => "value"
 
 # With percent-encoding
-Stduritemplate.expand("{hello}", {"hello" => "Hello World!"})
+StdUriTemplate.expand("{hello}", {"hello" => "Hello World!"})
 # => "Hello%20World%21"
 
 # List expansion (Level 4)
-Stduritemplate.expand("{list}", {"list" => ["red", "green", "blue"]})
+StdUriTemplate.expand("{list}", {"list" => ["red", "green", "blue"]})
 # => "red,green,blue"
 
 # Map expansion with sorted keys (Level 4)
-Stduritemplate.expand("{keys}", {"keys" => {"semi" => ";", "dot" => "."}})
+StdUriTemplate.expand("{keys}", {"keys" => {"semi" => ";", "dot" => "."}})
 # => "dot,.,semi,%3B"
 
 # Reserved expansion with +
-Stduritemplate.expand("{+var}", {"var" => "value"})
+StdUriTemplate.expand("{+var}", {"var" => "value"})
 # => "value"
 
 # Query string with ?
-Stduritemplate.expand("{?x,y}", {"x" => "1024", "y" => "768"})
+StdUriTemplate.expand("{?x,y}", {"x" => "1024", "y" => "768"})
 # => "?x=1024&y=768"
 ```
 

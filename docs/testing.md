@@ -22,7 +22,7 @@ The upstream `uritemplate-test` submodule provides four JSON fixtures:
 
 The conformance harness at `spec/conformance_spec.cr` parses each fixture,
 converts variables to native Crystal types (transparently unwrapping
-`JSON::Any`), calls `Stduritemplate.expand`, and validates results. For tests
+`JSON::Any`), calls `StdUriTemplate.expand`, and validates results. For tests
 with non-deterministic map outputs (marked as arrays in the JSON), it checks
 that the result matches any valid variant.
 
